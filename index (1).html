@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VRSEC Campus Navigation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background-color: #f9fafc;
+    }
+    header {
+      background: #003399;
+      color: white;
+      padding: 15px;
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .map {
+      margin: 20px auto;
+      max-width: 90%;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    select, button {
+      margin: 10px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #directions {
+      margin-top: 25px;
+      padding: 15px;
+      background: #f1f1f1;
+      border-radius: 8px;
+      width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    ol {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    🏫 VR Siddhartha Engineering College – Campus Navigation
+  </header>
+
+  <!-- Campus Map -->
+  <div class="map">
+    <img src="assets/campus-map.png" alt="VRSEC Campus Map" width="100%">
+  </div>
+
+  <!-- Destination Selection -->
+  <div>
+    <label for="destination"><b>Select Your Destination:</b></label>
+    <select id="destination">
+      <option value="">--Choose--</option>
+      <option value="admin">Administrative Block</option>
+      <option value="cse">CSE Block</option>
+      <option value="it">IT Block</option>
+      <option value="ece">ECE Block</option>
+      <option value="eee">EEE Block</option>
+      <option value="mech">Mechanical Block</option>
+      <option value="civil">Civil Block</option>
+      <option value="mca">MCA Block</option>
+      <option value="mba">MBA Block</option>
+      <option value="lib">Library</option>
+      <option value="auditorium">Auditorium</option>
+      <option value="parking">Parking Area</option>
+      <option value="canteen">Canteen</option>
+    </select>
+    <button onclick="showDirections()">Get Directions</button>
+  </div>
+
+  <!-- Directions Output -->
+  <div id="directions"></div>
+
+  <script>
+    function showDirections() {
+      const dest = document.getElementById("destination").value;
+
+      const directions = {
+        admin: [
+          "From the Main Gate, walk straight along the main road for about 150 meters.",
+          "You’ll see the flag post at the center circle.",
+          "Take a slight right, and the large Administrative Block will be straight ahead."
+        ],
+        cse: [
+          "Start from the Main Gate and walk straight for around 100 meters.",
+          "Turn left at the first junction near the main parking area.",
+          "Continue straight for 80 meters; the CSE Block will be on your right beside the IT Block."
+        ],
+        it: [
+          "From the Main Gate, go straight for 100 meters.",
+          "Take the first left turn towards the CSE Block.",
+          "Walk ahead for 60 meters; the IT Block is next to the CSE Block."
+        ],
+        ece: [
+          "From the Main Gate, walk straight for 200 meters.",
+          "At the central circle, turn right.",
+          "Proceed straight for 70 meters; the ECE Block will appear on your left."
+        ],
+        eee: [
+          "Start from the Main Gate and walk straight till the central circle (about 200 meters).",
+          "Take the road on the left side of the circle.",
+          "Continue for another 60 meters; the EEE Block will be on your right."
+        ],
+        mech: [
+          "From the Main Gate, move straight 250 meters towards the rear side of the campus.",
+          "Take the right turn near the workshop area.",
+          "After 40 meters, you will reach the Mechanical Engineering Block."
+        ],
+        civil: [
+          "Begin at the Main Gate and go straight 220 meters until you reach the central circle.",
+          "Take the left path near the EEE Block.",
+          "Continue for 70 meters to find the Civil Engineering Block on the right-hand side."
+        ],
+        mca: [
+          "From the Main Gate, move straight for 200 meters.",
+          "At the circle, take a left turn towards the southern side of the campus.",
+          "Walk 100 meters; the MCA Block is beside the MBA Block."
+        ],
+        mba: [
+          "From the Main Gate, go straight for 200 meters to reach the main circle.",
+          "Turn left towards the southern lane.",
+          "Continue 120 meters to find the MBA Block adjacent to the MCA Department."
+        ],
+        lib: [
+          "Enter through the Main Gate and walk straight for about 150 meters.",
+          "The Library is located on your right, opposite to the Administrative Block."
+        ],
+        auditorium: [
+          "From the Main Gate, move straight for 250 meters.",
+          "You will see the large Auditorium Building on your left, near the Mechanical Block."
+        ],
+        parking: [
+          "From the Main Gate, the Parking Area is immediately to your left.",
+          "Designated zones for students and staff are clearly marked."
+        ],
+        canteen: [
+          "Start at the Main Gate and walk straight for 50 meters.",
+          "Turn left at the small junction near the parking area.",
+          "After 40 meters, you’ll arrive at the Canteen located beside the Food Court area."
+        ]
+      };
+
+      const destDirections = directions[dest];
+
+      if (destDirections) {
+        document.getElementById("directions").innerHTML = `
+          <b>Step-by-Step Directions:</b>
+          <ol>${destDirections.map(step => `<li>${step}</li>`).join('')}</ol>
+        `;
+      } else {
+        document.getElementById("directions").innerHTML = "Please select a destination.";
+      }
+    }
+  </script>
+
+</body>
+</html>
